@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu Utama</title>
+<meta name="claude:search" content="Halaman awal dengan dua menu: Dokumen Pengajuan MLC dan Simulasi Pembiayaan. Simulasi Pembiayaan berisi kalkulator bertema oranye. Isi nilai asuransi dan loan amount, pilih tenor 3 atau 6 bulan, lalu lihat nilai pencairan dan tabel bunga serta pokok per bulan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#ff6f15;--navy:#2a3f69;--ink:#1f3054;--mut:#55627b;--bg:#fff;--w:#fff;--line:#dce2eb;--fld:#b9c4d6;--acc:#a3581f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1730;--w:#16233f;--ink:#e8edf6;--mut:#9fb0cc;--line:#2c3c5e;--fld:#4a5d85;--acc:#ffa05c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1730;--w:#16233f;--ink:#e8edf6;--mut:#9fb0cc;--line:#2c3c5e;--fld:#4a5d85;--acc:#ffa05c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Poppins',system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+main{max-width:560px;margin:auto;padding:20px 14px}
+.card{background:var(--w);border:1px solid var(--line);border-top:5px solid var(--or);border-radius:28px;overflow:hidden}
+.rows{font-size:1.2rem}
+.hd{background:var(--navy);color:#fff;font-weight:700;font-size:1.1rem;padding:12px}
+h1.hd{font-size:1.4rem;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.k{display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:10px 10px 10px 18px;font-weight:700;color:var(--ink);border-right:1px solid var(--line)}
+.v{display:grid;gap:6px;padding:8px 12px;align-content:center;min-width:0}
+output{display:block;font-weight:600}
+input,select{width:100%;min-width:0;font:inherit;font-weight:600;color:var(--ink);background:var(--w);border:1.5px solid var(--fld);border-radius:10px;padding:6px;text-align:center;text-align-last:center}
+.pair{display:grid;grid-template-columns:4.5em 1fr;gap:6px}
+.big{font-size:1.8rem;font-weight:700;color:var(--acc);padding:12px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--navy);color:#fff;font-weight:700}
+th,td{border:1px solid var(--line);padding:8px}
+table tr>:first-child{border-left:0}table tr>:last-child{border-right:0}
+tbody tr:last-child td{border-bottom:0}
+th{border-color:var(--navy)}
+
+[hidden]{display:none!important}
+body.home{background:var(--or);color:#fff}
+.home-in{max-width:520px;margin:0 auto;padding:14vh 20px}
+.home-in h1{font-size:2rem;font-weight:700;margin:0 0 8px}
+.home-in p{margin:0 0 28px;font-size:1.05rem;font-weight:600}
+.menu{display:block;width:100%;margin:14px 0;padding:18px 20px;border-radius:999px;background:#051a36;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none;border:2px solid #fff}
+.menu:hover,.menu:focus-visible{background:#2a3f69}
+.back{display:inline-block;margin:0 0 12px;color:var(--ink);font-weight:600;text-decoration:none}
+.next{margin-top:18px;text-align:center;border-color:var(--navy)}
+#banding table{margin:0}
+#banding .gap{height:14px;border-top:1px solid var(--line)}
+td.lab{font-weight:700;text-align:left;padding-left:14px}
+.msg{padding:28px 16px;font-size:1.05rem}
+
+</style>
+</head>
+<body>
+<section id="v-home" class="home-in">
+<h1>Menu Utama</h1>
+<p>Pilih salah satu untuk melanjutkan.</p>
+<a class="menu" href="#dokumen">Dokumen Pengajuan MLC</a>
+<a class="menu" href="#simulasi">Simulasi Pembiayaan</a>
+</section>
+<main id="v-simulasi" hidden>
+<a class="back" href="#home">&larr; Menu utama</a>
+<div class="card">
+<h1 class="hd">Simulasi Pembiayaan</h1>
+<div class="rows">
+<div class="row"><div class="k">Plafon</div><div class="v"><output id="plafon"></output></div></div>
+<div class="row"><div class="k">Admin</div><div class="v"><output id="admin"></output></div></div>
+<div class="row"><label class="k" for="ab">Asuransi</label><div class="v"><input id="ab" inputmode="numeric" value="143.000.000"><output id="asu"></output></div></div>
+<div class="row"><label class="k" for="lb">Loan amount</label><div class="v"><div class="pair"><input id="pct" value="85%" inputmode="decimal" aria-label="Persentase loan amount"><input id="lb" inputmode="numeric" value="143.000.000"></div><output id="loan"></output></div></div>
+<div class="row"><label class="k" for="tenor">Tenor</label><div class="v"><select id="tenor"><option value="3">3 bulan</option><option value="6" selected>6 bulan</option></select></div></div>
+</div>
+<div class="hd">Nilai Pencairan</div>
+<output id="cair" class="big"></output>
+<div class="hd">Outstanding</div>
+<table>
+<thead><tr><th>Month</th><th>Interest</th><th>Principal</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<a class="menu next" href="#perbandingan">Selanjutnya</a>
+</main>
+<main id="v-dokumen" hidden>
+<a class="back" href="#home">&larr; Menu utama</a>
+<div class="card"><h1 class="hd">Dokumen Pengajuan MLC</h1><p class="msg">Halaman ini belum diisi.</p></div>
+</main>
+<main id="v-perbandingan" hidden>
+<a class="back" href="#simulasi">&larr; Kembali</a>
+<div class="card"><h1 class="hd">Perbandingan Kompetitor &amp; MLC</h1><div id="banding"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const f=n=>Math.round(n).toLocaleString('id-ID');
+const num=el=>Number(el.value.replace(/\D/g,''));
+function hitung(){
+  const pct=(parseFloat(($('pct').value||'').replace('%','').replace(',','.'))||0)/100;
+  const admin=500000, asu=num($('ab'))*1.52/1000, loan=Math.min(num($('lb'))*pct,150000000);
+  const bunga=loan*0.16/12, n=Number($('tenor').value);
+  $('plafon').textContent=f(300000000*0.01);
+  $('admin').textContent=f(admin);
+  $('asu').textContent=f(asu);
+  $('loan').textContent=f(loan);
+  $('cair').textContent='Rp '+f(loan?loan-admin-asu:0);
+  let h='';
+  for(let m=1;m<n;m++) h+=`<tr><td>${m}</td><td>${f(bunga)}</td><td>${f(loan)}</td></tr>`;
+  $('rows').innerHTML=h+`<tr><td>${n}</td><td colspan="2"><b>${f(bunga+loan)}</b></td></tr>`;
+  last={loan,bunga,cair:loan?loan-admin-asu:0,n};
+  banding();
+}
+let last={loan:0,bunga:0,cair:0,n:6};
+function banding(){
+  const L=last.loan, n=last.n;
+  const up=L*0.006, cairK=L?L-up-up*0.11:0;
+  const ren=L*0.005, vat=ren*0.11, rate=L*0.023, cb=L*0.0045;
+  const intK=ren+vat+rate-cb;
+  let r='',tk=0,tm=0;
+  for(let m=1;m<=n;m++){
+    const kv=m<n?intK:L+intK, cv=m<n?last.bunga:last.bunga+L;
+    tk+=kv; tm+=cv;
+    const k=f(kv), c=f(cv);
+    r+=`<tr><td>${m}</td><td>${k}</td><td>${c}</td></tr>`;
+  }
+  $('banding').innerHTML=`<table><thead><tr><th></th><th>Kompetitor</th><th>MLC</th></tr></thead><tbody><tr><td class="lab">Nilai Pencairan</td><td>${f(cairK)}</td><td>${f(last.cair)}</td></tr></tbody></table><div class="gap"></div><table><thead><tr><th rowspan="2">Month</th><th colspan="2">Outstanding</th></tr><tr><th>Kompetitor</th><th>MLC</th></tr></thead><tbody>${r}</tbody></table><div class="gap"></div><table><thead><tr><th></th><th>Kompetitor</th><th>MLC</th></tr></thead><tbody><tr><td class="lab">Total Pembayaran</td><td>${f(tk)}</td><td>${f(tm)}</td></tr></tbody></table>`;
+}
+for(const id of ['ab','lb']) $(id).addEventListener('input',e=>{const v=num(e.target);e.target.value=v?f(v):'';hitung()});
+const p=$('pct');
+const caret=()=>{const n=p.value.replace('%','').length;p.setSelectionRange(n,n)};
+p.addEventListener('input',()=>{const v=p.value.replace(/[^0-9.,]/g,'');p.value=v?v+'%':'';caret();hitung()});
+p.addEventListener('focus',()=>setTimeout(caret,0));
+$('tenor').addEventListener('change',hitung);
+function route(){
+  const h=location.hash.slice(1), v=['simulasi','dokumen','perbandingan'].includes(h)?h:'home';
+  for(const id of ['home','simulasi','dokumen','perbandingan']) $('v-'+id).hidden=id!==v;
+  document.body.className=v; window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+hitung();
+</script>
+</body>
+</html>
